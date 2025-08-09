@@ -37,8 +37,8 @@ export type SysvarRent = Readonly<{
     burnPercent: number;
     /** Amount of time (in years) a balance must include rent for the account to be rent exempt */
     exemptionThreshold: F64UnsafeSeeDocumentation;
-    /** Rental rate in {@link Lamports}/byte-year. */
-    lamportsPerByteYear: Lamports;
+    /** Rental rate in {@link Lamports}/byte. */
+    lamportsPerByte: Lamports;
 }>;
 
 /**
@@ -47,7 +47,7 @@ export type SysvarRent = Readonly<{
  */
 export function getSysvarRentEncoder(): FixedSizeEncoder<SysvarRent, SysvarRentSize> {
     return getStructEncoder([
-        ['lamportsPerByteYear', getDefaultLamportsEncoder()],
+        ['lamportsPerByte', getDefaultLamportsEncoder()],
         ['exemptionThreshold', getF64Encoder()],
         ['burnPercent', getU8Encoder()],
     ]) as FixedSizeEncoder<SysvarRent, SysvarRentSize>;
@@ -59,7 +59,7 @@ export function getSysvarRentEncoder(): FixedSizeEncoder<SysvarRent, SysvarRentS
  */
 export function getSysvarRentDecoder(): FixedSizeDecoder<SysvarRent, SysvarRentSize> {
     return getStructDecoder([
-        ['lamportsPerByteYear', getDefaultLamportsDecoder()],
+        ['lamportsPerByte', getDefaultLamportsDecoder()],
         ['exemptionThreshold', getF64Decoder()],
         ['burnPercent', getU8Decoder()],
     ]) as FixedSizeDecoder<SysvarRent, SysvarRentSize>;
